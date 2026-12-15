@@ -1,0 +1,72 @@
+# Evidence
+
+How an idea becomes something we would believe, and where it usually dies.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"useGradient":false,"dropShadow":"none","lineColor":"#7d8597","textColor":"#7d8597","titleColor":"#7d8597","primaryColor":"#3347c4","primaryTextColor":"#ffffff","primaryBorderColor":"#3347c4","clusterBkg":"transparent","clusterBorder":"#7d8597","edgeLabelBackground":"transparent"},"flowchart":{"curve":"basis","nodeSpacing":38,"rankSpacing":46,"padding":14}}}%%
+flowchart TB
+    I("Hypothesis"):::model --> K
+    subgraph K ["Four questions, in this order"]
+        direction LR
+        T("Blind to<br>the future?"):::code --> O("Survives<br>objections?"):::model --> V("Holds on<br>sealed data?"):::code --> L("Better<br>than luck?"):::code
+    end
+    K --> A("Paper account<br>then verdict"):::out
+    K -.-> X("Stopped<br>and counted"):::stop
+    class K zone
+    classDef model fill:#3347c4,stroke:#3347c4,color:#ffffff
+    classDef code fill:#0f766e,stroke:#0f766e,color:#ffffff
+    classDef stop fill:#b3353f,stroke:#b3353f,color:#ffffff
+    classDef out fill:#5b6275,stroke:#5b6275,color:#ffffff
+    classDef zone fill:transparent,stroke:#7d8597,stroke-width:1.5px,color:#7d8597
+```
+
+**A mechanism first.** The Researcher must say who is forced to buy or sell, and why the price has not absorbed it
+already. The expected direction is written before the measurement.
+
+**No reading the future.** The classic mistake in this field is to let a rule use information it could not have had. Code
+checks every rule for it, and refuses the ones that cheat, even by accident.
+
+**An opponent.** Before held-out data is touched, a separate model reads the hypothesis, the code and the results, and
+argues why the rule will fail. The Researcher must answer or give up.
+
+**A sealed window.** Recent data is closed to research. Looking at it often enough would be the same as training on it, so
+each look is counted and limited.
+
+## The more you try, the higher the bar
+
+We simulated 200 imaginary labs. Each one tries 45 rules that are worthless by construction and keeps the luckiest.
+Then we did the same with a rule that has a real edge. How often does the gate open?
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"#7d8597","xAxisLabelColor":"#7d8597","xAxisTitleColor":"#7d8597","xAxisTickColor":"#7d8597","xAxisLineColor":"#7d8597","yAxisLabelColor":"#7d8597","yAxisTitleColor":"#7d8597","yAxisTickColor":"#7d8597","yAxisLineColor":"#7d8597","plotColorPalette":"#0f766e"}},"xyChart":{"width":760,"height":260,"titleFontSize":17,"titlePadding":14,"xAxis":{"labelFontSize":15,"showTick":false,"showAxisLine":false},"yAxis":{"showLabel":false,"showTick":false,"showTitle":false,"showAxisLine":false}}}}%%
+xychart-beta
+    title "How often the gate opens"
+    x-axis ["Luck, usual: 90 %", "Luck, strict: 0 %", "Edge, usual: 98 %", "Edge, strict: 60 %", " "]
+    y-axis "Percent" 0 --> 100
+    bar [90, 0, 98, 60, 0]
+```
+
+The usual test lets the lucky rule through nine times out of ten. A test that accounts for the number of attempts stops it.
+It also turns away four real rules out of ten: that is the price, and we prefer to state it.
+
+The lab does not let the agent report how many ideas it tried. Code counts them.
+
+## Judged by time
+
+A rule that passes runs on paper, next to a naive strategy and to simply holding the market. The verdict is *conclusive*
+only if the advantage is larger than what chance could explain. Otherwise it is *not conclusive*, and the lab says how
+much time is missing. Usually, years.
+
+Some effects repeat often enough to be judged faster. Their definition and direction are frozen, then they are tested
+once, on events that had not happened yet.
+
+## A word on the Sharpe ratio
+
+It divides the return by its ups and downs. Doubling a bet doubles the return and leaves the Sharpe ratio unchanged, which
+is why we compare rules on it. Around 0 there is nothing. Above 2, we look for the error first.
+
+## Standing on
+
+- A. Lo (2002), [*The Statistics of Sharpe Ratios*](https://doi.org/10.2469/faj.v58.n4.2453).
+- D. Bailey, M. López de Prado (2014), [*The Deflated Sharpe Ratio*](https://doi.org/10.3905/jpm.2014.40.5.094).
+- B. Nosek et al. (2018), [*The preregistration revolution*](https://doi.org/10.1073/pnas.1708274114).
