@@ -11,6 +11,7 @@ A system is easier to judge by its failures. These are ours, all from 2026.
 | **December** | The rules had become so strict that the Researcher had almost stopped trying: 2 attempts in sixteen days, against 38 before. | Trying became cheaper. Proving did not. |
 | **December** | The Researcher itself reported that some effects had been filed in the direction observed, not the one announced. | Five were withdrawn before being judged. |
 | **December** | The leak detector mistook a company name for a web address and froze the site for three hours. | It failed on the safe side. The name is now known. |
+| **December** | Results were recomputed every night. Sooner or later, a lucky night would have looked like proof. | Each rule is read once a month, on a fixed date, and must pass twice in a row. |
 
 The pattern: most failures were not bad ideas. They were good-looking numbers, or rules that had drifted from their
 purpose. Writing them down is part of the method.

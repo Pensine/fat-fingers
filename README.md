@@ -58,7 +58,9 @@ xychart-beta
 ```
 
 Eleven weeks after opening, the lab has tried 45 distinct ideas and spent 19 sealed tests. Seven paper accounts are under
-judgment. **None is conclusive yet.** The next verdict is due on 15 January 2027, on criteria written in October.
+judgment. **None is conclusive yet.** The next verdict is due on 15 January 2027, on criteria written in October. The accounts
+keep running after it, and from January each rule is [checked once a month](docs/evidence.md#judged-by-time), on a date
+fixed in advance.
 
 This is what a strict process looks like from the inside. In November we audited the first 13 rules to reach sealed data:
 their average [Sharpe ratio](docs/evidence.md#a-word-on-the-sharpe-ratio) was 1.05 on the data used to find them, and

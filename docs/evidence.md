@@ -57,8 +57,21 @@ A rule that passes runs on paper, next to a naive strategy and to simply holding
 only if the advantage is larger than what chance could explain. Otherwise it is *not conclusive*, and the lab says how
 much time is missing. Usually, years.
 
+**The day of the check is fixed in advance.** Results move every night. Stop on the first good night, and luck will pass
+for proof. We simulated rules with no edge, checked for a year against the usual 5 % threshold:
+
+| When we look | Worthless rules that pass at least once |
+|---|---|
+| Every night | 22 in 100 |
+| Once a month | 16 in 100 |
+| Once a month, two passes in a row | 10 in 100 |
+
+So from January 2027, each rule is read once a month, on the first, and a reading is never redone. It takes two passes in a
+row to count. Luck is reduced, not removed. Our real test is stricter than the one simulated here.
+
 Some effects repeat often enough to be judged faster. Their definition and direction are frozen, then they are tested
-once, on events that had not happened yet.
+once, on events that had not happened yet. A confirmed effect is a clue, not a result: it still has to become a rule that
+earns more than it costs, and take the same road as the others.
 
 ## A word on the Sharpe ratio
 
