@@ -1,7 +1,7 @@
 # Architecture
 
 A small system on purpose: one shared server, Python, SQLite, scheduled jobs. No agent framework, no vector database.
-The research lab is about 22,000 lines of code, with more than 600 automated tests.
+The research lab is about 22,000 lines of code, with more than 750 automated tests.
 
 ## Models where judgment helps, code everywhere else
 
@@ -43,6 +43,7 @@ if it is wrong, or if a page it reads tries to give it orders?*
 | **Manager** | Opens and closes paper accounts, declares dead ends | Bypass a gate |
 | **Builder** | Adds data, fixes defects | Touch the protocol or merge its own code |
 | **Reporter** | Explains the day in plain language | Introduce a figure that is not in the source |
+| **Pilot** *(being built)* | Picks proven rules and sizes them to the market | Play a rule that has not passed its checks, or go past its loss limit |
 
 Text from the outside world is treated as data. It is never an instruction, and never a proof.
 
@@ -91,3 +92,19 @@ flowchart TB
 
 The public site reads a static file and has no way back to the lab. New information stays private until someone adds it to
 the list. If anything looks wrong, the last good version stays online.
+
+## Market weather
+
+Every night, code reads 35 markets in seven families: stocks around the world, bonds, currencies, metals, energy, farm goods
+and crypto. Each market gets one of six states, its direction over the past month crossed with how agitated it is compared
+with its own past year.
+
+| | Calm | Agitated |
+|---|---|---|
+| **Rising** | Sun | Wind |
+| **Falling** | Overcast | Storm |
+| **No direction** | Fog | Showers |
+
+The public site shows them as the weather over Fat Moon. The sky of the whole moon is a vote in which each family weighs the
+same, so that a family of ten markets does not drown out a family of three. Only the name of each state goes out: the
+measures and thresholds stay private. The pilot will read the same weather before each decision.
