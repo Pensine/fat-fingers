@@ -1,7 +1,7 @@
 # Architecture
 
 A small system on purpose: one shared server, Python, SQLite, scheduled jobs. No agent framework, no vector database.
-The research lab is about 22,000 lines of code, with more than 750 automated tests.
+The research lab is about 30,000 lines of code, with nearly 1,000 automated tests.
 
 ## Models where judgment helps, code everywhere else
 
@@ -43,9 +43,39 @@ if it is wrong, or if a page it reads tries to give it orders?*
 | **Manager** | Opens and closes paper accounts, declares dead ends | Bypass a gate |
 | **Builder** | Adds data, fixes defects | Touch the protocol or merge its own code |
 | **Reporter** | Explains the day in plain language | Introduce a figure that is not in the source |
-| **Pilot** *(being built)* | Picks proven rules and sizes them to the market | Play a rule that has not passed its checks, or go past its loss limit |
+| **Pilot** | Turns each rule's bet up or down, once a night | Add a rule, choose an asset, place an order, or go past the risk limits |
 
 Text from the outside world is treated as data. It is never an instruction, and never a proof.
+
+## A pilot with a short leash
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"useGradient":false,"dropShadow":"none","lineColor":"#7d8597","textColor":"#7d8597","titleColor":"#7d8597","primaryColor":"#3347c4","primaryTextColor":"#ffffff","primaryBorderColor":"#3347c4","clusterBkg":"transparent","clusterBorder":"#7d8597","edgeLabelBackground":"transparent"},"flowchart":{"curve":"basis","nodeSpacing":38,"rankSpacing":46,"padding":14}}}%%
+flowchart TB
+    W("Weather and<br>rule records"):::code --> D("Pilot answers<br>with a few numbers"):::model
+    D --> K
+    subgraph K ["Code has the last word"]
+        direction LR
+        V("Valid<br>answer?"):::code --> L("Risk<br>limits"):::code --> O("Orders<br>sealed"):::code
+    end
+    K -.-> F("No valid answer:<br>back to the recipe"):::stop
+    class K zone
+    classDef model fill:#3347c4,stroke:#3347c4,color:#ffffff
+    classDef code fill:#0f766e,stroke:#0f766e,color:#ffffff
+    classDef stop fill:#b3353f,stroke:#b3353f,color:#ffffff
+    classDef out fill:#5b6275,stroke:#5b6275,color:#ffffff
+    classDef zone fill:transparent,stroke:#7d8597,stroke-width:1.5px,color:#7d8597
+```
+
+The pilot has no tools. It reads a short file and answers with one multiplier per rule and a reason. Code checks the answer,
+applies the same limits as for the witness, and writes the orders. If the model is silent or wrong, the account keeps running:
+last decision first, then the recipe.
+
+**Every order is written before its outcome is known**, and sealed to the one before it. Change a single past order and every
+seal after it breaks. A seal seen on a given day is enough to check later that nothing before it was rewritten.
+
+**Old prices are refused.** A frozen price looks like a calm market. Code tells the two apart, blocks new orders on that market
+and raises an alert.
 
 ## Code written by a model, merged by a rule
 
@@ -107,4 +137,4 @@ with its own past year.
 
 The public site shows them as the weather over Fat Moon. The sky of the whole moon is a vote in which each family weighs the
 same, so that a family of ten markets does not drown out a family of three. Only the name of each state goes out: the
-measures and thresholds stay private. The pilot will read the same weather before each decision.
+measures and thresholds stay private. The pilot reads the same weather before each decision.

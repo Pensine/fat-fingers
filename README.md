@@ -40,7 +40,7 @@ flowchart TB
 
 | Principle | In practice |
 |---|---|
-| **Models propose, code disposes** | No agent places an order or grades its own work. An adopted rule is run by ordinary code. |
+| **Models propose, code disposes** | No agent places an order or grades its own work. Rules are run by ordinary code. The one model that sizes bets works inside limits it cannot change. |
 | **Guardrails live in code, not in prompts** | A prompt asks. A function can say no. |
 | **Every look at the data is paid for** | Held-out data has a budget, and each new idea raises the bar for all the others. |
 | **Criteria come before results** | Dates and success conditions are written first. Later changes are dated and explained. |
@@ -48,8 +48,8 @@ flowchart TB
 
 ## Two floors
 
-Finding rules is only half of a trading system. The goal of the whole system, written down on 18 December 2026: read the
-state of each market, play the proven rules that suit it, whether prices rise or fall, and aim for about 10 % a year on
+Finding rules is only half of a trading system. The other half decides, every night, how much to bet on each. The goal of
+the whole system, written down on 18 December 2026: read the state of each market, play the rules that suit it, whether prices rise or fall, and aim for about 10 % a year on
 average without ever falling more than 15 % below its peak.
 
 ```mermaid
@@ -59,10 +59,12 @@ flowchart TB
         direction LR
         R("Researcher<br>writes rules"):::model --> G("Gates and<br>sealed data"):::code --> A("Paper account<br>checked monthly"):::code
     end
-    E("Two checks<br>in a row"):::code
-    subgraph P ["Floor 2, the pilot: being built"]
+    E("Living rules,<br>not proven yet"):::out
+    subgraph P ["Floor 2, twin pilots: practice runs"]
         direction LR
-        W("Market<br>weather"):::code --> D("Pilot picks<br>and sizes rules"):::model --> H("Hourly guard<br>can cut"):::code
+        T("Witness<br>fixed recipe"):::code --> H("Same risk<br>limits"):::code
+        W("Pilot<br>sizes each bet"):::model --> H
+        H --> O("Sealed<br>order log"):::code
     end
     B("Disappoints?<br>Back to the lab"):::stop
     L --> E --> P --> B
@@ -74,27 +76,40 @@ flowchart TB
     classDef zone fill:transparent,stroke:#7d8597,stroke-width:1.5px,color:#7d8597
 ```
 
-The lab is the first floor: it finds rules and proves them one by one. The second floor is a pilot. Only a rule that has
-passed two monthly checks in a row enters its repertoire. Each day it reads the [market weather](docs/architecture.md#market-weather),
-chooses which rules to play and how big, and a guard checks every hour and can cut the bets. What the pilot sees goes back
-to the lab: a rule that disappoints in real conditions returns to the workshop.
+The lab is the first floor: it finds rules and tests them one by one. The second floor is a pair of twin pilots, on paper
+accounts, with their first night set for 25 December 2026.
 
-A fixed-recipe pilot comes first, after the January verdict. An agent pilot will then run next to it and has to beat it.
-This month we stopped an agent that traded on its own judgment: it did worse than the lab's best rule. An agent earns its
-seat only by doing better than a recipe.
+- **The witness** is plain code. It sizes every rule with a fixed recipe and never changes its mind.
+- **The pilot** is a language model. Every night it reads the [market weather](docs/architecture.md#market-weather) and each
+  rule's record, then turns the witness's bets up or down.
+
+Same capital, same rules, same prices, same start, same limits. The only difference is judgment, so the gap between the two
+curves measures what judgment is worth. [We wrote in advance](docs/evidence.md#two-pilots-one-question) that we will conclude
+nothing before a full year. This month we stopped an agent that traded on its own judgment: it did worse than the lab's best
+rule. A model earns its seat only by doing better than a recipe.
+
+These are practice runs. The pilots play the lab's living rules on crypto, funds and stocks, not only proven ones, because no
+rule is proven yet. Two monthly checks passed in a row remain the mark of a proven rule.
+
+## A wide field
+
+The lab looks for forced buyers and sellers wherever they are: crypto, US funds and stocks, volatility, prediction markets.
+Since 24 December 2026 it also covers 117 funds and commodities listed in Europe, tracking markets around the world, played
+the way a private investor would have to: no borrowed money, no short selling, higher fees. A rule found in one market can be tried in another.
+Some survive the trip. Those that lived on short selling do not.
 
 ## Where it stands
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"xyChart":{"backgroundColor":"transparent","titleColor":"#7d8597","xAxisLabelColor":"#7d8597","xAxisTitleColor":"#7d8597","xAxisTickColor":"#7d8597","xAxisLineColor":"#7d8597","yAxisLabelColor":"#7d8597","yAxisTitleColor":"#7d8597","yAxisTickColor":"#7d8597","yAxisLineColor":"#7d8597","plotColorPalette":"#3347c4"}},"xyChart":{"width":760,"height":260,"titleFontSize":17,"titlePadding":14,"xAxis":{"labelFontSize":15,"showTick":false,"showAxisLine":false},"yAxis":{"showLabel":false,"showTick":false,"showTitle":false,"showAxisLine":false}}}}%%
 xychart-beta
-    title "What is left at each step, 18 December 2026"
-    x-axis ["50 distinct ideas", "20 sealed tests", "7 accounts judged", "0 conclusive", " "]
-    y-axis "Count" 0 --> 55
-    bar [50, 20, 7, 0, 0]
+    title "What is left at each step, 24 December 2026"
+    x-axis ["58 distinct ideas", "22 sealed tests", "7 accounts judged", "0 conclusive", " "]
+    y-axis "Count" 0 --> 64
+    bar [58, 22, 7, 0, 0]
 ```
 
-Eleven weeks after opening, the lab has tried 50 distinct ideas and spent 20 sealed tests. Seven paper accounts are under
+As of 24 December 2026, the lab has tried 58 distinct ideas and spent 22 sealed tests. Seven paper accounts are under
 judgment. **None is conclusive yet.** The next verdict is due on 15 January 2027, on criteria written in October. The accounts
 keep running after it, and from January each rule is [checked once a month](docs/evidence.md#judged-by-time), on a date
 fixed in advance.
@@ -106,7 +121,8 @@ their average [Sharpe ratio](docs/evidence.md#a-word-on-the-sharpe-ratio) was 1.
 ## What this does not establish
 
 - **No profitable method has been found.** If that is still true at the end, it will be the result.
-- **The pilot does not exist yet.** Its 10 % is a goal written in advance, not a result.
+- **The pilots prove nothing yet.** They are starting, with rules on trial. The 10 % is a goal written in advance, not a result.
+- **It is not ready for real money.** That question will not be opened before twelve full months of record.
 - **Three months cannot prove much.** We said in November that the January verdict would probably not conclude.
 - **Models may remember part of the past.** Only accounts running on prices nobody knew yet are free of that doubt.
 - **One lab, one family of models** (Claude), and no outside replication yet.

@@ -73,6 +73,17 @@ Some effects repeat often enough to be judged faster. Their definition and direc
 once, on events that had not happened yet. A confirmed effect is a clue, not a result: it still has to become a rule that
 earns more than it costs, and take the same road as the others.
 
+## Two pilots, one question
+
+Does a model that judges do better than a recipe that never thinks? To answer, both run side by side with everything else held
+equal. Written before their first night, on 25 December 2026:
+
+- no conclusion before 365 days;
+- the pilot is called better, or worse, only if the 95 % interval around its lead excludes zero;
+- until then, the gap can be shown, never called a verdict.
+
+Even a good year would not prove talent: a system with no edge at all has close to one chance in two of ending a year with a gain.
+
 ## A word on the Sharpe ratio
 
 It divides the return by its ups and downs. Doubling a bet doubles the return and leaves the Sharpe ratio unchanged, which
