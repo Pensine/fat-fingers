@@ -73,16 +73,34 @@ Some effects repeat often enough to be judged faster. Their definition and direc
 once, on events that had not happened yet. A confirmed effect is a clue, not a result: it still has to become a rule that
 earns more than it costs, and take the same road as the others.
 
-## Two pilots, one question
+## Two pilots, two questions
 
-Does a model that judges do better than a recipe that never thinks? To answer, both run side by side with everything else held
-equal. Written before their first night, on 25 December 2026:
+A model that forecasts runs next to a recipe that never thinks, with the same starting capital, the same prices and the same
+risk limits. Everything below was written on 26 December 2026, before its first forecast.
+
+**Can it forecast?** Each probability is scored against a simple rival: how often that same market rose in the past over the same number of
+days. Knowing that stocks often go up earns nothing. Every forecast counts, and the score is read only twice, after 120 days
+and after 365. We simulated what those readings can see:
+
+| Right this often | Called skilled after 120 days | After a year |
+|---|---|---|
+| 50 % (no skill) | 2 in 100 | 3 in 100 |
+| 53 % | 19 in 100 | 71 in 100 |
+| 55 % | 46 in 100 | 95 in 100 |
+
+So silence after 120 days will not mean that it knows nothing.
+
+**Does it earn more than the recipe?**
 
 - no conclusion before 365 days;
 - the pilot is called better, or worse, only if the 95 % interval around its lead excludes zero;
 - until then, the gap can be shown, never called a verdict.
 
-Even a good year would not prove talent: a system with no edge at all has close to one chance in two of ending a year with a gain.
+Good forecasts that do not pay their costs would still be a failure. And even a good year would not prove talent: a system with no
+edge at all has close to one chance in two of ending a year with a gain.
+
+**No replay of the past.** A model may remember what happened next, so a test on old prices would flatter it. Only forecasts
+written before the outcome count.
 
 ## A word on the Sharpe ratio
 
