@@ -78,17 +78,22 @@ earns more than it costs, and take the same road as the others.
 A model that forecasts runs next to a recipe that never thinks, with the same starting capital, the same prices and the same
 risk limits. Everything below was written on 26 December 2026, before its first forecast.
 
-**Can it forecast?** Each probability is scored against a simple rival: how often that same market rose in the past over the same number of
-days. Knowing that stocks often go up earns nothing. Every forecast counts, and the score is read only twice, after 120 days
-and after 365. We simulated what those readings can see:
+**Can it forecast?** Each probability is compared with a simple rival: how often that same market rose in the past over the same number of
+days. Knowing that stocks often go up earns nothing. The question is whether markets rise more often when the pilot expects more
+than usual. Every forecast counts, and the score is read only twice, after 120 days and after 365. We simulated what those readings can see:
 
 | Right this often | Called skilled after 120 days | After a year |
 |---|---|---|
-| 50 % (no skill) | 2 in 100 | 3 in 100 |
-| 53 % | 19 in 100 | 71 in 100 |
-| 55 % | 46 in 100 | 95 in 100 |
+| 50 % (no skill) | 2 to 3 in 100 | 2 to 3 in 100 |
+| 53 % | 14 to 16 in 100 | 35 to 44 in 100 |
+| 55 % | about 36 in 100 | 79 to 84 in 100 |
 
-So silence after 120 days will not mean that it knows nothing.
+So silence after 120 days will not mean that it knows nothing. Even after a year, a small talent would often go unseen.
+
+**We got this table wrong first.** The version published earlier on 26 December said 95 in 100 after a year for a pilot right 55 % of the time.
+It assumed a fresh opinion every morning. Real opinions last for days, so forecasts repeat each other and prove less. Redone
+properly, our first scoring rule, the Brier score, would have seen that talent only about one time in three. We changed the rule and corrected
+the figures before the first forecast was written. The Brier score is still shown, without a verdict.
 
 **Does it earn more than the recipe?**
 

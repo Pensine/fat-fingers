@@ -71,6 +71,9 @@ flowchart TB
 The pilot can read the web and nothing else. It answers one kind of question: *how likely is this market to be higher in a few
 days or weeks?* Part of the list is imposed every morning, so it cannot answer only the easy ones.
 
+**It is asked more than once.** Ask a model the same question twice and the answers differ a little. So several independent answers
+are collected, none sees the others, and only their average is written down.
+
 **The model never picks a size.** Code compares each forecast with the cost of trading, ignores it if it does not pay, and turns the
 rest into small bets. How much it trusts the pilot is learned from past forecasts, never from how sure the pilot sounds.
 
